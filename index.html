@@ -47,7 +47,7 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 </style>
 <header class="hero">
 <div class="top">
-<nav aria-label="Sections"><a href="#about">About</a><a href="#boats">Boats</a><a href="#routing">Surveying</a><a href="#field">Field science</a><a href="#seabed">Seabed survey</a><a href="#sampling">Other research</a><a href="#teaching">Teaching and interests</a><a href="#patents">Patents</a><a href="#papers">Papers</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#boats">Boats</a><a href="#routing">Surveying</a><a href="#field">Field science</a><a href="#seabed">Bathymetry</a><a href="#sampling">Other research</a><a href="#teaching">Teaching and interests</a><a href="#patents">Patents</a><a href="#papers">Papers</a><a href="#contact">Contact</a></nav>
 <h1>Arsh Anis Khan</h1>
 <p class="phil">The simplest design that works, delivers, and helps us observe and understand the world.</p>
 <p class="role">PhD researcher in ocean engineering and fluid mechanics, UC Berkeley</p>
@@ -255,15 +255,17 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 .bed{display:grid;gap:18px}.bed p{margin-top:8px}
 .bed .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}
 @media(max-width:700px){.bed .pair{grid-template-columns:minmax(0,1fr)}}
-.bed img{width:100%;border:1px solid var(--rule);border-radius:3px}.bed figcaption{margin-top:10px}.bed figcaption strong{display:block;color:var(--teal);font-size:17px}
+.bed video{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:3px;background:#fff}.bed img{width:100%;border:1px solid var(--rule);border-radius:3px}.bed figcaption{margin-top:10px}.bed figcaption strong{display:block;color:var(--teal);font-size:17px}
 </style>
 <section class="band" id="seabed"><div class="in">
 <div class="bed">
-<div><h2>Seabed survey</h2><p style="margin-top:18px">A survey can also map the bottom. In two and a half hours on a falling tide, a 100 × 100 m survey resolved a seabed that drops by only about 1.3 ft from the shore side to the bay side.</p></div>
+<div><h2>Bathymetry mapping</h2><p style="margin-top:18px">A survey can also map the bottom. In two and a half hours on a falling tide, a 100 × 100 m survey resolved a seabed that drops by only about 1.3 ft from the shore side to the bay side.</p></div>
 <div class="pair">
 <figure><img src="img/seabed-map.jpg" width="1360" height="1500" loading="lazy" alt="Depth map of the survey grid beside the Cal Sailing Club and Cal Adventures docks, from about 1.5 ft in the north-west corner to 2.9 ft in the south-east"><figcaption><strong>Depth map</strong>Berkeley's South Sailing Basin, 27 October 2026, 13:30 to 16:00 PDT. Depths are in feet below Mean Lower Low Water, corrected with the predicted tide.</figcaption></figure>
 <figure><img src="img/seabed-3d.jpg" width="1500" height="683" loading="lazy" alt="3D view of the same seabed, sloping down from the shore side to the bay side"><figcaption><strong>The same seabed in 3D</strong>Red is shallower and blue is deeper. The vertical scale is stretched to show the slope.</figcaption></figure>
 </div>
+<div style="margin-top:14px"><h3>Watch the seabed rise and fall with the tide</h3><p>The seabed is not moving. The water level is. The depth sensor measures the distance from the boat down to the bottom, and the video keeps the water surface fixed at the top. At low tide there is less water under the boat, so the bed appears to rise. At high tide there is more, so it appears to sink.</p></div>
+<figure><video src="img/seabed-tide.mp4" poster="img/seabed-tide.jpg" width="1280" height="720" muted loop playsinline controls preload="metadata" aria-label="3D animation of a yellow twin-hull boat mapping water depth in Berkeley Marina, with the mapped seabed appearing to rise at low tide and sink at high tide, above a moving tide curve"></video><figcaption><strong>35 hours over one 100 × 100 m grid</strong>Prototype 27, 16 to 18 November 2026, PST. Follow the dot on the tide curve at the bottom: red is shallow water and dark blue is deep. The vertical scale is stretched 16 times.</figcaption></figure>
 </div>
 </div></section>
 
