@@ -32,7 +32,10 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 .top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
 h2:focus{outline:none}
 .next{max-width:1240px;margin:auto;border-top:1px solid var(--rule);padding:24px 0 clamp(40px,5vw,64px)}
-.next a{font:600 26px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--teal)}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;max-width:none}
+.pn a{font:600 26px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--teal)}.pn .nx{margin-left:auto;text-align:right}
+.all{display:flex;flex-wrap:wrap;gap:0 20px;max-width:none;margin-top:18px;font-size:15px;color:var(--soft)}
+.all a{padding:6px 0;text-decoration:none}.all a:hover{text-decoration:underline}.all a[aria-current]{color:var(--ink);font-weight:600}
 .nextwrap{padding:0 max(5vw,16px)}
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(16px,2.4vw,32px)}
 .tiles a{text-decoration:none;display:block}.tiles img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:3px;background:#fff}
@@ -381,7 +384,7 @@ h2:focus{outline:none}
 </div>
 </div></section>
 
-<div class="nextwrap" hidden><p class="next"><a href="#boats"></a></p></div>
+<div class="nextwrap" hidden><nav class="next" aria-label="Previous, next and all pages"><p class="pn"><a class="pv" href="#about"></a><a class="nx" href="#boats"></a></p><p class="all"></p></nav></div>
 
 <style>
 .reach{display:flex;flex-wrap:wrap;gap:24px clamp(32px,5vw,72px)}
@@ -409,7 +412,9 @@ parts.forEach(p=>p.classList.toggle('on',p.dataset.page===page));
 head.classList.toggle('away',page!=='home');
 const i=tabs.findIndex(a=>pageOf(a)===page),nx=tabs[i+1];
 tabs.forEach((a,j)=>j===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-wrap.hidden=page==='home'||!nx;if(nx){const n=wrap.querySelector('a');n.href=nx.hash;n.textContent='Next: '+nx.textContent}
+wrap.hidden=page==='home';
+[['.pv','Previous: ',tabs[i-1]],['.nx','Next: ',nx]].forEach(([c,w,a])=>{const n=wrap.querySelector(c);n.hidden=!a;if(a){n.href=a.hash;n.textContent=w+a.textContent}});
+wrap.querySelector('.all').replaceChildren(...tabs.map(a=>a.cloneNode(true)));
 document.title=page==='home'?'Arsh Anis Khan':tabs[i].textContent+' | Arsh Anis Khan';
 if(el&&el!==parts.find(p=>p.dataset.page===page))el.scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'});
 if(!first&&part){const h=part.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}
