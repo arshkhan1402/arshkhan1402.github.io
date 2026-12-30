@@ -34,13 +34,15 @@ h2:focus{outline:none}
 .next{max-width:1240px;margin:auto;border-top:1px solid var(--rule);padding:24px 0 clamp(40px,5vw,64px)}
 .next a{font:600 26px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--teal)}
 .nextwrap{padding:0 max(5vw,16px)}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(16px,2.4vw,32px)}
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(16px,2.4vw,32px)}
 .tiles a{text-decoration:none;display:block}.tiles img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:3px;background:#fff}
 .tiles h3{margin:14px 0 4px}.tiles a:hover h3{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
-.tiles .plain{display:grid;gap:24px;align-content:start}.tiles .plain a{border-top:2px solid var(--teal);padding-top:4px}
-#work{background:#eff6fd}
-@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tiles a{grid-column:span 2}.tiles a:nth-child(-n+2){grid-column:span 3}.tiles a:nth-child(-n+2) img{aspect-ratio:2/1}
+.plain{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(16px,2.4vw,32px)}.plain a{text-decoration:none;border-top:2px solid var(--teal);padding-top:4px}
+.plain h3{margin:14px 0 4px}.plain a:hover h3{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+#work,#contact{background:#eff6fd}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles a,.tiles a:nth-child(2){grid-column:auto}.tiles a:first-child{grid-column:1/-1}.tiles a:nth-child(2) img{aspect-ratio:16/10}}
+@media(max-width:520px){.tiles,.plain{grid-template-columns:minmax(0,1fr)}}
 .in{max-width:1240px;margin:auto;display:grid;gap:clamp(24px,3vw,40px)}
 .num{font:600 clamp(38px,4.4vw,54px)/1 "Barlow Condensed","Arial Narrow",sans-serif;display:block;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
@@ -98,8 +100,12 @@ h2:focus{outline:none}
 <a href="#field"><img src="img/tile-field.jpg" alt=""><h3>Field science</h3><p>What a boat sees that two buoys miss.</p></a>
 <a href="#seabed"><img src="img/tile-bathymetry.jpg" alt=""><h3>Bathymetry</h3><p>Mapping the seabed as the tide moves.</p></a>
 <a href="#sampling"><img src="img/water.jpg" alt=""><h3>Sampling and flight</h3><p>Water samples and aerial drones from the boat.</p></a>
-<div class="plain"><a href="#teaching"><h3>Teaching and interests</h3><p>Fluid mechanics, aerodynamics and mentoring at UC Berkeley.</p></a><a href="#patents"><h3>Patents and papers</h3><p>Publications, support, awards and education.</p></a></div>
 </div>
+</div></section>
+
+<section class="band" id="academic" data-page="home"><div class="in">
+<h2>Teaching and publications</h2>
+<div class="plain"><a href="#teaching"><h3>Teaching and interests</h3><p>Fluid mechanics, aerodynamics and mentoring at UC Berkeley.</p></a><a href="#patents"><h3>Patents and papers</h3><p>Publications, support, awards and education.</p></a></div>
 </div></section>
 
 <style>
