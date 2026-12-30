@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arsh Anis Khan</title>
 <meta name="description" content="Arsh Anis Khan, PhD researcher in ocean engineering and fluid mechanics at UC Berkeley. Low-cost autonomous boats, coastal oxygen mapping, papers and contact.">
@@ -24,20 +25,25 @@ a:focus-visible{outline:3px solid #4a9be8;outline-offset:3px}
 img{display:block;max-width:100%;height:auto}
 figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.45}
 .band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
-#boats,#field,#sampling,#patents,#contact{background:#eff6fd}
+.js [data-page]{display:none}.js [data-page].on{display:block}
+.js .away .top .phil,.js .away .top .role,.js .away>img{display:none}
+.js .away .top h1{font-size:clamp(30px,3.6vw,42px);margin-top:4px;padding-bottom:24px}
+.top h1 a{text-decoration:none}
+.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+h2:focus{outline:none}
+.next{max-width:1240px;margin:auto;border-top:1px solid var(--rule);padding:24px 0 clamp(40px,5vw,64px)}
+.next a{font:600 26px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--teal)}
+.nextwrap{padding:0 max(5vw,16px)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(16px,2.4vw,32px)}
+.tiles a{text-decoration:none;display:block}.tiles img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:3px;background:#fff}
+.tiles h3{margin:14px 0 4px}.tiles a:hover h3{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+.tiles .plain{display:grid;gap:24px;align-content:start}.tiles .plain a{border-top:2px solid var(--teal);padding-top:4px}
+#work{background:#eff6fd}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tiles{grid-template-columns:minmax(0,1fr)}}
 .in{max-width:1240px;margin:auto;display:grid;gap:clamp(24px,3vw,40px)}
 .num{font:600 clamp(38px,4.4vw,54px)/1 "Barlow Condensed","Arial Narrow",sans-serif;display:block;font-variant-numeric:tabular-nums}
 .scroll{overflow-x:auto}
-.drop{padding-top:0;padding-bottom:0}
-.drop details{max-width:1240px;margin:auto}
-.drop summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:clamp(20px,2.6vw,32px) 0;cursor:pointer;list-style:none}
-.drop summary::-webkit-details-marker{display:none}
-.drop summary h2{font-size:clamp(27px,3.5vw,40px);max-width:24em}
-.drop summary::after{content:"";flex:none;width:13px;height:13px;margin-right:6px;border:solid var(--teal);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
-.drop details[open]>summary::after{transform:translateY(3px) rotate(225deg)}
-.drop summary:hover h2{color:var(--teal)}
-.drop summary:focus-visible{outline:3px solid #4a9be8;outline-offset:3px}
-.drop details>.in{padding-bottom:clamp(44px,6vw,84px)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -57,8 +63,8 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 </style>
 <header class="hero">
 <div class="top">
-<nav aria-label="Sections"><a href="#about">About</a><a href="#boats">Boats</a><a href="#routing">Surveying</a><a href="#field">Field science</a><a href="#seabed">Bathymetry</a><a href="#sampling">Sampling and flight</a><a href="#teaching">Teaching and interests</a><a href="#patents">Patents</a><a href="#papers">Papers</a><a href="#contact">Contact</a></nav>
-<h1>Arsh Anis Khan</h1>
+<nav aria-label="Pages"><a href="#about">Home</a><a href="#boats">Boats</a><a href="#routing">Surveying</a><a href="#field">Field science</a><a href="#seabed">Bathymetry</a><a href="#sampling">Sampling and flight</a><a href="#teaching">Teaching and interests</a><a href="#patents">Patents and papers</a><a href="#contact">Contact</a></nav>
+<h1><a href="#about">Arsh Anis Khan</a></h1>
 <p class="phil">The simplest design that works, delivers, and helps us observe and understand the world.</p>
 <p class="role">PhD researcher in ocean engineering and fluid mechanics, UC Berkeley</p>
 </div>
@@ -72,7 +78,7 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 .about blockquote{margin:0;border-top:2px solid var(--teal);border-bottom:2px solid var(--teal);padding:18px 0;font:600 clamp(24px,2.6vw,30px)/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--teal)}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="about"><div class="in about">
+<section class="band" id="about" data-page="home"><div class="in about">
 <div class="side"><h2>An engineer who knows how to build. A scientist who knows what to observe.</h2>
 <figure><img src="img/dockside.jpg" width="458" height="560" alt="Person in a red life vest and sunglasses kneeling on a dock beside a yellow ocean instrument covered in dark marine growth"><figcaption>Back on the dock after time in the water: biofouling covers everything below the surface.</figcaption></figure></div>
 <div class="txt">
@@ -81,6 +87,18 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 <p>I build on timescales of days, not months, including developing an autonomous surface vehicle from scratch for shallow-water monitoring in just 2 days. I engineer for an environment arguably more challenging than space, confronting corrosion, biofouling, storms, waves, and unpredictable conditions.</p>
 <blockquote>It is said, “If you can engineer something to survive the ocean, you can engineer it to survive anything imaginable.”</blockquote>
 <p>My expertise extends beyond ocean robotics to building systems that observe, measure, and monitor the physical world, transforming trustworthy data into meaningful insights through physics-based modeling and analysis. I communicate the ideas and the observations in the most efficient way possible.</p>
+</div>
+</div></section>
+
+<section class="band" id="work" data-page="home"><div class="in">
+<h2>Work</h2>
+<div class="tiles">
+<a href="#boats"><img src="img/latest.jpg" alt=""><h3>Boats</h3><p>Oceantelligence: boats cheap enough to send several.</p></a>
+<a href="#routing"><img src="img/tile-surveying.jpg" alt=""><h3>Surveying</h3><p>Send the boat where the data is oldest.</p></a>
+<a href="#field"><img src="img/tile-field.jpg" alt=""><h3>Field science</h3><p>What a boat sees that two buoys miss.</p></a>
+<a href="#seabed"><img src="img/tile-bathymetry.jpg" alt=""><h3>Bathymetry</h3><p>Mapping the seabed as the tide moves.</p></a>
+<a href="#sampling"><img src="img/water.jpg" alt=""><h3>Sampling and flight</h3><p>Water samples and aerial drones from the boat.</p></a>
+<div class="plain"><a href="#teaching"><h3>Teaching and interests</h3><p>Fluid mechanics, aerodynamics and mentoring at UC Berkeley.</p></a><a href="#patents"><h3>Patents and papers</h3><p>Publications, support, awards and education.</p></a></div>
 </div>
 </div></section>
 
@@ -93,7 +111,8 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 @media(max-width:760px){.specs{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.fleet{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band drop" id="boats"><details><summary><h2>Oceantelligence: boats cheap enough to send several</h2></summary><div class="in">
+<section class="band" id="boats" data-page="boats"><div class="in">
+<h2>Oceantelligence: boats cheap enough to send several</h2>
 <p>I have led the design of this fleet since fall 2023, from first hull to boats that survey San Francisco Bay overnight. The patent is filed and has preliminary approval.</p>
 <style>
 .gap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:clamp(16px,2vw,28px);align-items:stretch}
@@ -202,7 +221,7 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 <figure><img src="img/wec2.jpg" width="1861" height="619" loading="lazy" alt="Cutaway tube with a row of yellow pendulum arms hanging from one shaft"><figcaption>Cutaway: a row of pendulums on one shaft.</figcaption></figure>
 </div>
 </div>
-</div></details></section>
+</div></section>
 
 <style>
 #routing .two{display:grid;grid-template-columns:minmax(0,1.0306fr) minmax(0,.9404fr);gap:24px;align-items:start}
@@ -212,8 +231,9 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 #routing figcaption{margin-top:10px}#routing figcaption strong{display:block;color:var(--teal);font-size:17px}
 @media(max-width:560px){#routing .two{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band drop" id="routing"><details><summary><h2>Surveying: Send the boat where the data is oldest</h2></summary><div class="in">
-<p><strong>Every map and plot on this page is made from real data, collected in the field.</strong></p>
+<section class="band" id="routing" data-page="routing"><div class="in">
+<h2>Surveying: Send the boat where the data is oldest</h2>
+<p><strong>Every map and plot on this site is made from real data, collected in the field.</strong></p>
 <div class="cols">
 <p>A lawnmower survey visits every cell in a fixed order. Age-of-Information (AoI) routing picks the cell that has gone longest without a measurement, discounted by the time it takes to get there.</p>
 <p>I ran the two side by side over six paired periods in November 2026, swapping which boat ran which strategy, then scored each on how well it predicted readings it had not seen.</p>
@@ -222,7 +242,7 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 <figure><img src="img/lawnmower.png" width="708" height="687" loading="lazy" alt="Recorded track of a lawnmower survey: repeated parallel north-south passes across a 100 by 100 m grid, with a diagonal return leg"><figcaption><strong>Traditional lawnmower survey</strong>One boat repeating the same fixed passes over a 100 × 100 m grid.</figcaption></figure>
 <figure><video id="aoi-video" src="img/aoi-swarm.mp4" poster="img/aoi-swarm.jpg" width="1200" height="1276" muted loop playsinline controls aria-label="Animated map of two boats, 20 and 23, each covering its own grid and mapping water temperature over about an hour"></video><figcaption><strong>Two independent units running the Age-of-Information algorithm</strong>Boats 20 and 23 map water temperature on 24 June 2026. The white ring marks the cell each boat is heading to next.</figcaption></figure>
 </div>
-</div></details></section>
+</div></section>
 
 <style>
 .maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.72fr);gap:clamp(16px,2.4vw,32px);align-items:start}
@@ -234,7 +254,8 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 @media(max-width:860px){.maps{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media(max-width:560px){.maps,.facts{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band drop" id="field"><details><summary><h2>Two buoys saw one number. A boat crossing the same water saw a gradient.</h2></summary><div class="in">
+<section class="band" id="field" data-page="field"><div class="in">
+<h2>Two buoys saw one number. A boat crossing the same water saw a gradient.</h2>
 <p>Dissolved oxygen decides whether a bay can support life, yet it is usually tracked from a few fixed points. In Berkeley's South Sailing Basin I map it over one 100 × 100 m grid, again and again, with two moored buoys held out as an independent check.</p>
 <div class="maps">
 <figure><img src="img/buoys.webp" width="793" height="995" alt="Grid filled in from two buoys: almost uniform, 11.17 to 11.22 mg/L"><figcaption><strong>From two buoys</strong>Nearly uniform across the grid, 14:00 on 18 October 2026.</figcaption></figure>
@@ -254,7 +275,7 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 <div><h3>When the tide turns, a band of oxygen moves in</h3><p>In the afternoon, as the tide changes from ebb to flood, the boats sense a band of rising oxygen that enters from the bay side and travels toward shore with the incoming water.</p></div>
 <figure><video src="img/oxygen-tide.mp4" poster="img/oxygen-tide.jpg" width="1392" height="656" muted loop playsinline controls preload="metadata" aria-label="Animated maps of oxygen change on three afternoons, showing a red band entering from the bay side and moving toward shore after low tide"></video><figcaption>Three afternoons, 4 to 6 November 2026, 14:00 to 19:00 PST. Red is oxygen rising over the last hour and blue is oxygen falling. Hatching marks areas without enough recent data. The curve at the lower right of each map shows the tide.</figcaption></figure>
 </div>
-</div></details></section>
+</div></section>
 
 
 
@@ -264,9 +285,9 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 @media(max-width:700px){.bed .pair{grid-template-columns:minmax(0,1fr)}}
 .bed video{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:3px;background:#fff}.bed img{width:100%;border:1px solid var(--rule);border-radius:3px}.bed figcaption{margin-top:10px}.bed figcaption strong{display:block;color:var(--teal);font-size:17px}
 </style>
-<section class="band drop" id="seabed"><details><summary><h2>Bathymetry mapping</h2></summary><div class="in">
+<section class="band" id="seabed" data-page="seabed"><div class="in">
 <div class="bed">
-<div><p style="margin-top:0">A survey can also map the bottom. In two and a half hours on a falling tide, a 100 × 100 m survey resolved a seabed that drops by only about 1.3 ft from the shore side to the bay side.</p></div>
+<div><h2>Bathymetry mapping</h2><p style="margin-top:18px">A survey can also map the bottom. In two and a half hours on a falling tide, a 100 × 100 m survey resolved a seabed that drops by only about 1.3 ft from the shore side to the bay side.</p></div>
 <div class="pair">
 <figure><img src="img/seabed-map-crop.jpg" width="1500" height="1303" loading="lazy" alt="Depth map of the survey grid beside the Cal Sailing Club and Cal Adventures docks, from about 1.5 ft in the north-west corner to 2.9 ft in the south-east"><figcaption><strong>Depth map</strong>Berkeley's South Sailing Basin, 27 October 2026, 13:30 to 16:00 PDT. Depths are in feet below Mean Lower Low Water, corrected with the predicted tide. North is up.</figcaption></figure>
 <figure><img src="img/seabed-3d-tall.jpg" width="1500" height="938" loading="lazy" alt="3D view of the same seabed, sloping down from the shore side to the bay side"><figcaption><strong>The same seabed in 3D</strong>Red is shallower and blue is deeper. The vertical scale is stretched to show the slope.</figcaption></figure>
@@ -274,14 +295,15 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 <div style="margin-top:14px"><h3>Watch the seabed rise and fall with the tide</h3><p>The seabed is not moving. The water level is. The depth sensor measures the distance from the boat down to the bottom, and the video keeps the water surface fixed at the top. At low tide there is less water under the boat, so the bed appears to rise. At high tide there is more, so it appears to sink.</p></div>
 <figure><video src="img/seabed-tide.mp4" poster="img/seabed-tide.jpg" width="1280" height="720" muted loop playsinline controls preload="metadata" aria-label="3D animation of a yellow twin-hull boat mapping water depth in Berkeley Marina, with the mapped seabed appearing to rise at low tide and sink at high tide, above a moving tide curve"></video><figcaption><strong>29 hours over one 100 × 100 m grid</strong>Prototype 27, 16 to 17 November 2026, PST. Follow the dot on the tide curve at the bottom: red is shallow water and dark blue is deep. The vertical scale is stretched 16 times.</figcaption></figure>
 </div>
-</div></details></section>
+</div></section>
 
 <style>
 .water{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:16px 40px;align-items:start}
 .water p{margin-top:8px}.water video{display:block;width:100%;height:auto;border-radius:3px;background:#0a1420}.water figcaption{margin-top:8px}
 @media(max-width:760px){.water{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band drop" id="sampling"><details><summary><h2>From sensing to sampling and flight</h2></summary><div class="in">
+<section class="band" id="sampling" data-page="sampling"><div class="in">
+<h2>From sensing to sampling and flight</h2>
 <div class="water">
 <div><h3>Water sample collection</h3><p>Some questions need the water itself, not just a sensor reading. The boat can carry a bottle out, collect a sample, and bring it back for the lab. The idea is to replace repeated crewed trips offshore, so samples can be taken as often as every hour without the cost of a ship and crew each time.</p></div>
 <figure><video src="img/water.mp4" poster="img/water.jpg" width="1280" height="720" muted loop playsinline controls preload="metadata" aria-label="A yellow and black sailboat on the bay with a sample bottle mounted at its stern, turning and sailing away"></video><figcaption>The clear sample bottle sits on the yellow mount at the stern.</figcaption></figure>
@@ -290,7 +312,7 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 <div><h3>Aerial drone launch and capture</h3><p>A small aerial drone rides at the stern and takes off from the boat while it is on the water, adding a view from above to the measurements at the surface. The idea is for the drone to extend what the boat can monitor, and for the boat to serve as the drone's charging platform at sea.</p></div>
 <figure><video src="img/aerial.mp4" poster="img/aerial.jpg" width="1280" height="720" muted loop playsinline controls preload="metadata" aria-label="A small aerial drone lifts off from the stern of a sailboat, then the view switches to the drone's own camera as it climbs"></video><figcaption>Lift-off from the stern, then the view from the drone's own camera as it climbs.</figcaption></figure>
 </div>
-</div></details></section>
+</div></section>
 
 <style>
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
@@ -300,7 +322,8 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 .list strong{display:block;font-size:18px;line-height:1.35}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band drop" id="teaching"><details><summary><h2>Teaching and interests</h2></summary><div class="in">
+<section class="band" id="teaching" data-page="teaching"><div class="in">
+<h2>Teaching and interests</h2>
 <p>Graduate Student Instructor at UC Berkeley in fall 2025, spring 2026 and fall 2026.</p>
 <div class="cols">
 <div><h3>ME 106, Fluid Mechanics</h3><p style="margin-top:8px">Spring 2026. I led discussion sections, wrote homework, practice problems and exam materials that meet accessibility standards, and built the course's z-score grading.</p></div>
@@ -310,19 +333,21 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 <div><h3>Mentoring</h3><p style="margin-top:8px">I have mentored 5+ Master of Engineering researchers every year since 2024, and 6+ undergraduates every semester.</p></div>
 <div><h3>Interests</h3><p style="margin-top:8px">Sailing dynamics, naval architecture, the physics and control of marine vehicles, and oceanographic sensing.</p></div>
 </div>
-</div></details></section>
+</div></section>
 
 <style>
 .paper{display:grid;grid-template-columns:5em minmax(0,1fr);gap:16px}
 .paper>span{font:600 24px/1.2 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--teal)}
 </style>
-<section class="band drop" id="patents"><details><summary><h2>Patents</h2></summary><div class="in">
+<section class="band" id="patents" data-page="papers"><div class="in">
+<h2>Patents</h2>
 <ul class="list">
 <li class="paper"><span>2024</span><div><strong><a href="https://techtransfer.universityofcalifornia.edu/NCD/33676.html">Mobile Energy Harvesting Device for Energy Generation, Conversion, and Delivery</a></strong><p class="note">US patent application, published as US 2026/0028098 in January 2026. University of California.</p></div></li>
 </ul>
-</div></details></section>
+</div></section>
 
-<section class="band drop" id="papers"><details><summary><h2>Papers</h2></summary><div class="in">
+<section class="band" id="papers" data-page="papers"><div class="in">
+<h2>Papers</h2>
 <p><a href="https://scholar.google.com/citations?user=kukAkH8AAAAJ&amp;hl=en">All papers on Google Scholar</a></p>
 <ul class="list">
 <li class="paper"><span>2026</span><div><strong><a href="https://doi.org/10.1007/978-3-032-21981-7_10">Engineering and Real Field Validation of Self-powered, Autonomous Ocean Drones for Distributed Ocean Sensing</a></strong><p class="note">A. A. Khan, E. Kuo, R. Alam. In Integrated Systems: AI-Augmented Engineering (ISDT 2025), Springer.</p></div></li>
@@ -348,7 +373,9 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 <li><strong>Diploma, Mechanical Engineering, Mumbai</strong><span class="note">2017 to 2020</span></li>
 </ul></div>
 </div>
-</div></details></section>
+</div></section>
+
+<div class="nextwrap" hidden><p class="next"><a href="#boats"></a></p></div>
 
 <style>
 .reach{display:flex;flex-wrap:wrap;gap:24px clamp(32px,5vw,72px)}
@@ -367,11 +394,22 @@ figure{margin:0}figcaption,.note{font-size:15px;color:var(--soft);line-height:1.
 {
 const seen=new IntersectionObserver(l=>l.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.4});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(v=>seen.observe(v));
-const drops=[...document.querySelectorAll('.drop details')];
-const show=id=>{const el=id&&document.getElementById(id),d=el&&el.querySelector(':scope>details');if(d){d.open=true;el.scrollIntoView()}};
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>show(a.hash.slice(1))));
-addEventListener('hashchange',()=>show(location.hash.slice(1)));show(location.hash.slice(1));
-let shut=[];addEventListener('beforeprint',()=>{shut=drops.filter(d=>!d.open);shut.forEach(d=>d.open=true)});addEventListener('afterprint',()=>shut.forEach(d=>d.open=false));
+const $=q=>[...document.querySelectorAll(q)],links=$('.top nav a'),parts=$('[data-page]'),head=document.querySelector('.hero'),wrap=document.querySelector('.nextwrap');
+const pageOf=a=>document.querySelector(a.hash)?.dataset.page,tabs=links.filter(pageOf);
+let first=true;
+const go=()=>{
+const el=document.getElementById(location.hash.slice(1)),part=el?.closest('[data-page]'),page=part?part.dataset.page:'home';
+parts.forEach(p=>p.classList.toggle('on',p.dataset.page===page));
+head.classList.toggle('away',page!=='home');
+const i=tabs.findIndex(a=>pageOf(a)===page),nx=tabs[i+1];
+tabs.forEach((a,j)=>j===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+wrap.hidden=page==='home'||!nx;if(nx){const n=wrap.querySelector('a');n.href=nx.hash;n.textContent='Next: '+nx.textContent}
+document.title=page==='home'?'Arsh Anis Khan':tabs[i].textContent+' | Arsh Anis Khan';
+if(el&&el!==parts.find(p=>p.dataset.page===page))el.scrollIntoView({behavior:'instant'});else scrollTo({top:0,behavior:'instant'});
+if(!first&&part){const h=part.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}
+first=false};
+$('a[href="#contact"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('contact').scrollIntoView()}));
+addEventListener('hashchange',go);go();
 }
 </script>
 </body>
